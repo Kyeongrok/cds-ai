@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cds-ai"
+version = "0.1.0"
+description = "대항해시대3 자동 플레이 AI"
+requires-python = ">=3.11"
+dependencies = [
+    "opencv-python>=4.8",
+    "pyautogui>=0.9",
+    "Pillow>=10.0",
+    "numpy>=1.24",
+    "PyYAML>=6.0",
+    "pywin32>=306",
+]
+
+[project.optional-dependencies]
+ml = ["torch>=2.0", "torchvision>=0.15"]
+dev = ["pytest>=7.0", "ruff>=0.1"]
+
+[project.scripts]
+cds-ai = "cds_ai.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

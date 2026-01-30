@@ -1,0 +1,50 @@
+# 대항해시대3 자동 플레이 설정
+
+window:
+  title: "大航海時代"           # 게임 윈도우 타이틀 (부분 일치)
+  fallback_titles:             # 대체 타이틀 목록
+    - "cds_95"
+    - "대항해시대"
+
+capture:
+  fps: 2                       # 초당 캡처 횟수
+  resize_width: null           # 리사이즈 (null=원본)
+  resize_height: null
+
+recognition:
+  template_threshold: 0.8      # 템플릿 매칭 임계값
+  template_dir: "assets/templates"
+  use_grayscale: true          # 그레이스케일 매칭
+
+state:
+  unknown_timeout_sec: 10      # 상태 불명 시 타임아웃
+  stuck_threshold_sec: 30      # 멈춤 감지 임계값
+
+action:
+  click_delay: 0.1             # 클릭 후 대기 (초)
+  type_delay: 0.05             # 타이핑 간격 (초)
+  safety_pause: 0.5            # 액션 간 최소 대기 (초)
+  failsafe: true               # PyAutoGUI 페일세이프
+
+strategy:
+  priority:                    # 전략 우선순위
+    - combat
+    - port
+    - trading
+    - navigation
+
+  trading:
+    min_gold: 1000
+    profit_threshold: 1.5
+
+  navigation:
+    supply_margin: 1.5
+
+  combat:
+    flee_hp_threshold: 0.3
+
+debug:
+  enabled: true
+  record_frames: true
+  record_dir: "data/recordings"
+  log_level: "INFO"
